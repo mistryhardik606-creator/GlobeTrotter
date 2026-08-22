@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Cities - GlobeTrotter</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="../index.html">
+        🌍 Globe<span>Trotter</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="my-trips.html">My Trips</a>
+        <a href="city-search.html">Explore</a>
+        <a href="profile.html">Profile</a>
+    </div>
+</nav>
+
+<main class="page">
+
+<div class="container">
+
+    <div class="badge">DISCOVER THE WORLD</div>
+
+    <h1 class="page-title">
+        Explore Cities
+    </h1>
+
+    <p class="page-description">
+        Find your next destination and start planning your journey.
+    </p>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="cityInput"
+            placeholder="Search for a city..."
+            onkeyup="searchCities()"
+        >
+
+        <button class="btn btn-primary" onclick="searchCities()">
+            Search
+        </button>
+    </div>
+
+    <div class="grid" id="cityGrid">
+
+        <div class="glass-card feature-card city-card">
+            <div class="feature-icon">🇫🇷</div>
+            <h3>Paris</h3>
+            <p>France · City of Lights</p>
+            <br>
+            <button class="btn btn-outline"
+                onclick="selectCity('Paris')">
+                Add to Trip
+            </button>
+        </div>
+
+        <div class="glass-card feature-card city-card">
+            <div class="feature-icon">🇮🇹</div>
+            <h3>Rome</h3>
+            <p>Italy · Eternal City</p>
+            <br>
+            <button class="btn btn-outline"
+                onclick="selectCity('Rome')">
+                Add to Trip
+            </button>
+        </div>
+
+        <div class="glass-card feature-card city-card">
+            <div class="feature-icon">🇯🇵</div>
+            <h3>Tokyo</h3>
+            <p>Japan · Future Meets Tradition</p>
+            <br>
+            <button class="btn btn-outline"
+                onclick="selectCity('Tokyo')">
+                Add to Trip
+            </button>
+        </div>
+
+        <div class="glass-card feature-card city-card">
+            <div class="feature-icon">🇦🇪</div>
+            <h3>Dubai</h3>
+            <p>UAE · City of Tomorrow</p>
+            <br>
+            <button class="btn btn-outline"
+                onclick="selectCity('Dubai')">
+                Add to Trip
+            </button>
+        </div>
+
+        <div class="glass-card feature-card city-card">
+            <div class="feature-icon">🇬🇧</div>
+            <h3>London</h3>
+            <p>United Kingdom · Royal Capital</p>
+            <br>
+            <button class="btn btn-outline"
+                onclick="selectCity('London')">
+                Add to Trip
+            </button>
+        </div>
+
+        <div class="glass-card feature-card city-card">
+            <div class="feature-icon">🇸🇬</div>
+            <h3>Singapore</h3>
+            <p>Singapore · Modern Paradise</p>
+            <br>
+            <button class="btn btn-outline"
+                onclick="selectCity('Singapore')">
+                Add to Trip
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+<script>
+
+function searchCities() {
+
+    const input =
+        document.getElementById("cityInput")
+        .value
+        .toLowerCase();
+
+    const cards =
+        document.querySelectorAll(".city-card");
+
+    cards.forEach(card => {
+
+        const city =
+            card.querySelector("h3")
+            .textContent
+            .toLowerCase();
+
+        card.style.display =
+            city.includes(input)
+            ? "block"
+            : "none";
+
+    });
+}
+
+function selectCity(city) {
+
+    localStorage.setItem(
+        "selectedCity",
+        city
+    );
+
+    alert(
+        city + " added to your trip!"
+    );
+
+    window.location.href =
+        "create-trip.html";
+}
+
+</script>
+
+</body>
+</html>
