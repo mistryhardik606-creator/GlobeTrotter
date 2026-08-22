@@ -1,367 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
+/* =========================================
+   GlobeTrotter Trip Storage
+   ========================================= */
 
-<head>
+const TRIPS_KEY = "globeTrotterTrips";
 
-    <meta charset="UTF-8">
+/* Get all trips */
+function getTrips() {
+    try {
+        const trips = JSON.parse(
+            localStorage.getItem(TRIPS_KEY)
+        );
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+        return Array.isArray(trips) ? trips : [];
 
-    <title>Create Trip — GlobeTrotter</title>
+    } catch (error) {
 
-    <link
-        rel="stylesheet"
-        href="../css/style.css"
-    >
+        console.error("Unable to load trips:", error);
 
-</head>
+        return [];
+    }
+}
 
-<body>
 
-<!-- ================= NAVBAR ================= -->
-
-<nav class="navbar">
-
-    <a
-        class="logo"
-        href="../index.html"
-    >
-        🌍 Globe<span>Trotter</span>
-    </a>
-
-    <div class="nav-links">
-
-        <a href="dashboard.html">
-            Dashboard
-        </a>
-
-        <a href="my-trips.html">
-            My Trips
-        </a>
-
-        <a href="city-search.html">
-            Explore
-        </a>
-
-        <a href="profile.html">
-            Profile
-        </a>
-
-    </div>
-
-</nav>
-
-
-<!-- ================= CREATE TRIP ================= -->
-
-<main class="page">
-
-    <div class="container">
-
-        <div style="text-align:center; margin-bottom:40px;">
-
-            <div class="badge">
-                ✦ NEW JOURNEY
-            </div>
-
-            <h1 class="page-title">
-                Create Your Trip
-            </h1>
-
-            <p class="page-description">
-                Tell us about your journey and start building
-                an unforgettable itinerary.
-            </p>
-
-        </div>
-
-
-        <!-- FORM CARD -->
-
-        <div class="glass-card form-card">
-
-            <form
-                onsubmit="createTrip(event)"
-            >
-
-                <!-- TRIP NAME -->
-
-                <div class="form-group">
-
-                    <label>
-                        Trip Name
-                    </label>
-
-                    <input
-                        type="text"
-                        id="tripName"
-                        placeholder="Example: Europe Adventure"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- DESTINATION -->
-
-                <div class="form-group">
-
-                    <label>
-                        Main Destination
-                    </label>
-
-                    <input
-                        type="text"
-                        id="destination"
-                        placeholder="Example: Paris, France"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- START DATE -->
-
-                <div class="form-group">
-
-                    <label>
-                        Start Date
-                    </label>
-
-                    <input
-                        type="date"
-                        id="startDate"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- END DATE -->
-
-                <div class="form-group">
-
-                    <label>
-                        End Date
-                    </label>
-
-                    <input
-                        type="date"
-                        id="endDate"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- TRAVELERS -->
-
-                <div class="form-group">
-
-                    <label>
-                        Number of Travelers
-                    </label>
-
-                    <input
-                        type="number"
-                        id="travelers"
-                        min="1"
-                        max="50"
-                        value="1"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- BUDGET -->
-
-                <div class="form-group">
-
-                    <label>
-                        Estimated Budget
-                    </label>
-
-                    <input
-                        type="number"
-                        id="budget"
-                        placeholder="₹ 50000"
-                        min="0"
-                        required
-                    >
-
-                </div>
-
-
-                <!-- TRAVEL STYLE -->
-
-                <div class="form-group">
-
-                    <label>
-                        Travel Style
-                    </label>
-
-                    <select id="travelStyle">
-
-                        <option value="Adventure">
-                            🏔️ Adventure
-                        </option>
-
-                        <option value="Relaxation">
-                            🌴 Relaxation
-                        </option>
-
-                        <option value="Culture">
-                            🏛️ Culture & History
-                        </option>
-
-                        <option value="Luxury">
-                            ✨ Luxury
-                        </option>
-
-                        <option value="Budget">
-                            🎒 Budget Travel
-                        </option>
-
-                        <option value="Family">
-                            👨‍👩‍👧 Family
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- NOTES -->
-
-                <div class="form-group">
-
-                    <label>
-                        Trip Notes
-                    </label>
-
-                    <textarea
-                        id="notes"
-                        placeholder="What would you like to do on this trip?"
-                    ></textarea>
-
-                </div>
-
-
-                <!-- BUTTONS -->
-
-                <div
-                    style="
-                        display:flex;
-                        gap:12px;
-                        margin-top:25px;
-                    "
-                >
-
-                    <a
-                        href="dashboard.html"
-                        class="btn btn-outline"
-                        style="flex:1;"
-                    >
-                        Cancel
-                    </a>
-
-                    <button
-                        type="submit"
-                        class="btn btn-primary"
-                        style="flex:1;"
-                    >
-                        Create Trip →
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </div>
-
-</main>
-
-
-<!-- ================= JAVASCRIPT ================= -->
-
-<script>
-
-function createTrip(event) {
-
-    event.preventDefault();
-
-    const tripName =
-        document.getElementById("tripName").value;
-
-    const destination =
-        document.getElementById("destination").value;
-
-    const startDate =
-        document.getElementById("startDate").value;
-
-    const endDate =
-        document.getElementById("endDate").value;
-
-    const travelers =
-        document.getElementById("travelers").value;
-
-    const budget =
-        document.getElementById("budget").value;
-
-    const travelStyle =
-        document.getElementById("travelStyle").value;
-
-    const notes =
-        document.getElementById("notes").value;
-
-
-    /* Save trip temporarily in browser */
-
-    const trip = {
-
-        name: tripName,
-
-        destination: destination,
-
-        startDate: startDate,
-
-        endDate: endDate,
-
-        travelers: travelers,
-
-        budget: budget,
-
-        style: travelStyle,
-
-        notes: notes
-
-    };
-
+/* Save all trips */
+function saveTrips(trips) {
 
     localStorage.setItem(
-        "globeTrotterTrip",
-        JSON.stringify(trip)
+        TRIPS_KEY,
+        JSON.stringify(trips)
     );
-
-
-    alert(
-        "🎉 Your trip has been created successfully!"
-    );
-
-
-    window.location.href =
-        "my-trips.html";
 
 }
 
-</script>
 
-</body>
+/* Add a new trip */
+function addTrip(trip) {
 
-</html>
+    const trips = getTrips();
+
+    trips.push(trip);
+
+    saveTrips(trips);
+
+    return trip;
+}
+
+
+/* Delete a trip */
+function deleteTrip(tripId) {
+
+    const trips = getTrips();
+
+    const updatedTrips = trips.filter(
+        trip => trip.id !== tripId
+    );
+
+    saveTrips(updatedTrips);
+}
+
+
+/* Find one trip */
+function getTripById(tripId) {
+
+    const trips = getTrips();
+
+    return trips.find(
+        trip => trip.id === tripId
+    );
+}
