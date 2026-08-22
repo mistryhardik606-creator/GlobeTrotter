@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Budget - GlobeTrotter</title>
+
+<link
+rel="stylesheet"
+href="../css/style.css"
+>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<a class="logo" href="../index.html">
+🌍 Globe<span>Trotter</span>
+</a>
+
+<div class="nav-links">
+
+<a href="dashboard.html">Dashboard</a>
+<a href="my-trips.html">My Trips</a>
+<a href="calendar.html">Calendar</a>
+<a href="profile.html">Profile</a>
+
+</div>
+
+</nav>
+
+
+<main class="page">
+
+<div class="container">
+
+<div class="badge">
+TRAVEL FINANCES
+</div>
+
+<h1 class="page-title">
+Trip Budget
+</h1>
+
+<p class="page-description">
+Keep your adventure within budget.
+</p>
+
+
+<div class="stats-grid">
+
+<div class="glass-card stat-card">
+
+<div class="stat-label">
+TOTAL BUDGET
+</div>
+
+<div class="stat-value">
+€2,500
+</div>
+
+</div>
+
+
+<div class="glass-card stat-card">
+
+<div class="stat-label">
+SPENT
+</div>
+
+<div class="stat-value">
+€1,420
+</div>
+
+</div>
+
+
+<div class="glass-card stat-card">
+
+<div class="stat-label">
+REMAINING
+</div>
+
+<div
+class="stat-value"
+style="color:#55e6ff;"
+>
+€1,080
+</div>
+
+</div>
+
+
+<div class="glass-card stat-card">
+
+<div class="stat-label">
+PER DAY
+</div>
+
+<div class="stat-value">
+€180
+</div>
+
+</div>
+
+</div>
+
+
+<br><br>
+
+
+<div class="glass-card"
+style="padding:35px;">
+
+<h2>
+Budget Breakdown
+</h2>
+
+<br>
+
+
+<div class="form-group">
+
+<label>
+Accommodation
+</label>
+
+<input
+type="number"
+value="650"
+id="accommodation"
+oninput="calculateBudget()"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Transport
+</label>
+
+<input
+type="number"
+value="400"
+id="transport"
+oninput="calculateBudget()"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Food
+</label>
+
+<input
+type="number"
+value="250"
+id="food"
+oninput="calculateBudget()"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Activities
+</label>
+
+<input
+type="number"
+value="120"
+id="activities"
+oninput="calculateBudget()"
+>
+
+</div>
+
+
+<h3>
+Estimated Total:
+<span id="total">
+€1,420
+</span>
+</h3>
+
+</div>
+
+</div>
+
+</main>
+
+
+<script>
+
+function calculateBudget() {
+
+const accommodation =
+Number(
+document.getElementById(
+"accommodation"
+).value
+) || 0;
+
+const transport =
+Number(
+document.getElementById(
+"transport"
+).value
+) || 0;
+
+const food =
+Number(
+document.getElementById(
+"food"
+).value
+) || 0;
+
+const activities =
+Number(
+document.getElementById(
+"activities"
+).value
+) || 0;
+
+const total =
+accommodation +
+transport +
+food +
+activities;
+
+document.getElementById(
+"total"
+).textContent =
+"€" + total.toLocaleString();
+
+}
+
+</script>
+
+</body>
+</html>
