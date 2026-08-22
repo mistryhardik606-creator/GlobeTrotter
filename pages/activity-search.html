@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Activities | GlobeTrotter</title>
+
+<link
+rel="stylesheet"
+href="../css/style.css"
+>
+
+<style>
+
+.activity-header {
+    text-align:center;
+    padding:45px 0;
+}
+
+.activity-header h1 {
+    font-size:55px;
+    margin:15px 0;
+}
+
+.activity-header p {
+    color:#9aa7c4;
+}
+
+.filter-row {
+    display:flex;
+    gap:12px;
+    margin-bottom:35px;
+}
+
+.filter-row input,
+.filter-row select {
+    flex:1;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.04);
+    color:white;
+    outline:none;
+}
+
+.activity-grid {
+    display:grid;
+    grid-template-columns:
+        repeat(3,1fr);
+    gap:22px;
+}
+
+.activity-card {
+    padding:26px;
+    transition:.3s;
+}
+
+.activity-card:hover {
+    transform:translateY(-7px);
+    border-color:rgba(85,230,255,.4);
+}
+
+.activity-icon {
+    font-size:40px;
+    margin-bottom:18px;
+}
+
+.activity-card h3 {
+    margin-bottom:10px;
+}
+
+.activity-card p {
+    color:#9aa7c4;
+    line-height:1.6;
+    margin-bottom:18px;
+}
+
+.activity-price {
+    color:#55e6ff;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+@media(max-width:900px) {
+
+.activity-grid {
+    grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:600px) {
+
+.activity-grid {
+    grid-template-columns:1fr;
+}
+
+.filter-row {
+    flex-direction:column;
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+<a
+class="logo"
+href="../index.html"
+>
+🌍 Globe<span>Trotter</span>
+</a>
+
+<div class="nav-links">
+
+<a href="dashboard.html">
+Dashboard
+</a>
+
+<a href="city-search.html">
+Cities
+</a>
+
+<a href="activity-search.html">
+Activities
+</a>
+
+<a href="budget.html">
+Budget
+</a>
+
+</div>
+
+</nav>
+
+
+<main class="page">
+
+<div class="container">
+
+
+<div class="activity-header">
+
+<div class="badge">
+✦ FIND SOMETHING AMAZING
+</div>
+
+<h1>
+Explore
+<span class="gradient-text">
+Activities
+</span>
+</h1>
+
+<p>
+Find experiences to make your journey unforgettable.
+</p>
+
+</div>
+
+
+<div class="filter-row">
+
+<input
+id="activitySearch"
+type="text"
+placeholder="Search activities..."
+onkeyup="filterActivities()"
+>
+
+<select
+id="category"
+onchange="filterActivities()"
+>
+
+<option value="all">
+All Categories
+</option>
+
+<option value="culture">
+Culture
+</option>
+
+<option value="food">
+Food
+</option>
+
+<option value="adventure">
+Adventure
+</option>
+
+<option value="nature">
+Nature
+</option>
+
+<option value="shopping">
+Shopping
+</option>
+
+</select>
+
+</div>
+
+
+<div
+class="activity-grid"
+id="activityGrid"
+>
+
+
+<div
+class="glass-card activity-card"
+data-name="eiffel tower paris"
+data-category="culture"
+>
+
+<div class="activity-icon">
+🗼
+</div>
+
+<h3>
+Eiffel Tower
+</h3>
+
+<p>
+Visit one of the world's most famous
+landmarks in the heart of Paris.
+</p>
+
+<div class="activity-price">
+€25 / person
+</div>
+
+<button
+class="btn btn-primary"
+onclick="addActivity('Eiffel Tower')"
+>
+Add Activity
+</button>
+
+</div>
+
+
+<div
+class="glass-card activity-card"
+data-name="sushi tokyo"
+data-category="food"
+>
+
+<div class="activity-icon">
+🍣
+</div>
+
+<h3>
+Tokyo Sushi Experience
+</h3>
+
+<p>
+Enjoy authentic Japanese sushi
+with a local culinary experience.
+</p>
+
+<div class="activity-price">
+$60 / person
+</div>
+
+<button
+class="btn btn-primary"
+onclick="addActivity('Tokyo Sushi Experience')"
+>
+Add Activity
+</button>
+
+</div>
+
+
+<div
+class="glass-card activity-card"
+data-name="desert safari dubai"
+data-category="adventure"
+>
+
+<div class="activity-icon">
+🏜️
+</div>
+
+<h3>
+Desert Safari
+</h3>
+
+<p>
+Experience dunes, sunset views
+and an unforgettable desert adventure.
+</p>
+
+<div class="activity-price">
+$75 / person
+</div>
+
+<button
+class="btn btn-primary"
+onclick="addActivity('Dubai Desert Safari')"
+>
+Add Activity
+</button>
+
+</div>
+
+
+<div
+class="glass-card activity-card"
+data-name="colosseum rome"
+data-category="culture"
+>
+
+<div class="activity-icon">
+🏛️
+</div>
+
+<h3>
+Colosseum Tour
+</h3>
+
+<p>
+Step inside one of Rome's greatest
+ancient historical landmarks.
+</p>
+
+<div class="activity-price">
+€30 / person
+</div>
+
+<button
+class="btn btn-primary"
+onclick="addActivity('Colosseum Tour')"
+>
+Add Activity
+</button>
+
+</div>
+
+
+<div
+class="glass-card activity-card"
+data-name="hyde park london"
+data-category="nature"
+>
+
+<div class="activity-icon">
+🌳
+</div>
+
+<h3>
+Hyde Park
+</h3>
+
+<p>
+Relax, walk and explore one of
+London's most famous green spaces.
+</p>
+
+<div class="activity-price">
+Free
+</div>
+
+<button
+class="btn btn-primary"
+onclick="addActivity('Hyde Park')"
+>
+Add Activity
+</button>
+
+</div>
+
+
+<div
+class="glass-card activity-card"
+data-name="new york shopping"
+data-category="shopping"
+>
+
+<div class="activity-icon">
+🛍️
+</div>
+
+<h3>
+New York Shopping
+</h3>
+
+<p>
+Explore iconic stores and shopping
+districts across Manhattan.
+</p>
+
+<div class="activity-price">
+From $50
+</div>
+
+<button
+class="btn btn-primary"
+onclick="addActivity('New York Shopping')"
+>
+Add Activity
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+</main>
+
+
+<script>
+
+function filterActivities() {
+
+const search =
+document
+.getElementById("activitySearch")
+.value
+.toLowerCase();
+
+const category =
+document
+.getElementById("category")
+.value;
+
+const cards =
+document.querySelectorAll(
+".activity-card"
+);
+
+cards.forEach(card => {
+
+const name =
+card
+.getAttribute("data-name");
+
+const type =
+card
+.getAttribute("data-category");
+
+const matchesSearch =
+name.includes(search);
+
+const matchesCategory =
+category === "all" ||
+type === category;
+
+card.style.display =
+matchesSearch &&
+matchesCategory
+? "block"
+: "none";
+
+});
+
+}
+
+
+function addActivity(activity) {
+
+localStorage.setItem(
+"selectedActivity",
+activity
+);
+
+alert(
+activity +
+" added to your itinerary!"
+);
+
+window.location.href =
+"itinerary-builder.html";
+
+}
+
+</script>
+
+</body>
+
+</html>
