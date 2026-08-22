@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>Profile - GlobeTrotter</title>
+
+<link
+rel="stylesheet"
+href="../css/style.css"
+>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<a class="logo" href="../index.html">
+🌍 Globe<span>Trotter</span>
+</a>
+
+<div class="nav-links">
+
+<a href="dashboard.html">Dashboard</a>
+<a href="my-trips.html">My Trips</a>
+<a href="budget.html">Budget</a>
+<a href="profile.html">Profile</a>
+
+</div>
+
+</nav>
+
+
+<main class="page">
+
+<div class="container">
+
+<div class="badge">
+TRAVELER PROFILE
+</div>
+
+<h1 class="page-title">
+Profile & Settings
+</h1>
+
+<p class="page-description">
+Manage your GlobeTrotter preferences.
+</p>
+
+
+<div class="glass-card form-card">
+
+<div
+style="
+text-align:center;
+margin-bottom:30px;
+"
+>
+
+<div
+style="
+font-size:70px;
+margin-bottom:15px;
+"
+>
+👤
+</div>
+
+<h2>
+Traveler
+</h2>
+
+<p
+style="color:#9aa7c4;"
+>
+traveler@example.com
+</p>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Full Name
+</label>
+
+<input
+type="text"
+value="Traveler"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Email
+</label>
+
+<input
+type="email"
+value="traveler@example.com"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Home Country
+</label>
+
+<select>
+
+<option>India</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>France</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Preferred Currency
+</label>
+
+<select>
+
+<option>EUR (€)</option>
+<option>USD ($)</option>
+<option>INR (₹)</option>
+<option>GBP (£)</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Travel Style
+</label>
+
+<select>
+
+<option>Adventure</option>
+<option>Luxury</option>
+<option>Budget</option>
+<option>Culture</option>
+<option>Relaxation</option>
+
+</select>
+
+</div>
+
+
+<button
+class="btn btn-primary"
+style="width:100%;"
+onclick="saveProfile()"
+>
+Save Changes
+</button>
+
+</div>
+
+</div>
+
+</main>
+
+
+<script>
+
+function saveProfile() {
+
+alert(
+"Profile settings saved successfully!"
+);
+
+}
+
+</script>
+
+</body>
+</html>
