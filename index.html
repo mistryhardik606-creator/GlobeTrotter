@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>GlobeTrotter | Your Journey. Your World.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #050816;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            background: rgba(5, 8, 22, 0.85);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(120, 150, 255, 0.2);
+        }
+
+        .logo {
+            text-decoration: none;
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #55e6ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #9aa7c4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #55e6ff;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: calc(100vh - 75px);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            right: -150px;
+            top: 50px;
+
+            background: #4d7cff;
+            opacity: 0.12;
+
+            border-radius: 50%;
+
+            filter: blur(100px);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+
+            width: 400px;
+            height: 400px;
+
+            left: -150px;
+            bottom: -100px;
+
+            background: #9b5cff;
+            opacity: 0.12;
+
+            border-radius: 50%;
+
+            filter: blur(100px);
+        }
+
+        .container {
+            width: min(1150px, 90%);
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .badge {
+            display: inline-block;
+
+            padding: 9px 16px;
+
+            border-radius: 30px;
+
+            border: 1px solid rgba(85, 230, 255, 0.3);
+
+            background: rgba(85, 230, 255, 0.06);
+
+            color: #55e6ff;
+
+            font-size: 12px;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(52px, 8vw, 92px);
+            line-height: 0.98;
+            margin-bottom: 28px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #55e6ff,
+                #4d7cff,
+                #9b5cff
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .hero-description {
+            color: #9aa7c4;
+
+            font-size: 18px;
+
+            line-height: 1.8;
+
+            max-width: 620px;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 15px 25px;
+
+            border-radius: 14px;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+        .primary {
+            color: #041018;
+
+            background: linear-gradient(
+                135deg,
+                #55e6ff,
+                #4d7cff
+            );
+
+            box-shadow:
+                0 0 30px rgba(85, 230, 255, 0.18);
+        }
+
+        .primary:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 0 45px rgba(85, 230, 255, 0.35);
+        }
+
+        .secondary {
+            color: white;
+
+            border: 1px solid rgba(120, 150, 255, 0.25);
+
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .secondary:hover {
+            color: #55e6ff;
+
+            border-color: #55e6ff;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #9aa7c4;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+        .card {
+            padding: 30px;
+
+            border-radius: 22px;
+
+            background: rgba(15, 23, 50, 0.7);
+
+            border: 1px solid rgba(120, 150, 255, 0.18);
+
+            backdrop-filter: blur(15px);
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+
+            border-color:
+                rgba(85, 230, 255, 0.4);
+        }
+
+        .icon {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #9aa7c4;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px;
+
+            text-align: center;
+
+            color: #77829d;
+
+            border-top:
+                1px solid rgba(120, 150, 255, 0.15);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            h1 {
+                font-size: 55px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <a
+        href="index.html"
+        class="logo"
+    >
+        🌍 Globe<span>Trotter</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="pages/dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="pages/my-trips.html">
+            My Trips
+        </a>
+
+        <a href="pages/city-search.html">
+            Explore
+        </a>
+
+        <a href="pages/login.html">
+            Login
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                ✦ PERSONALIZED TRAVEL PLANNING
+            </div>
+
+
+            <h1>
+
+                Your Journey.
+                <br>
+
+                <span class="gradient-text">
+                    Your World.
+                </span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                Plan unforgettable multi-city journeys,
+                discover extraordinary destinations,
+                organize your itinerary and keep your
+                travel budget under control.
+
+            </p>
+
+
+            <div class="buttons">
+
+                <a
+                    href="pages/dashboard.html"
+                    class="btn primary"
+                >
+                    Start Exploring →
+                </a>
+
+
+                <a
+                    href="pages/login.html"
+                    class="btn secondary"
+                >
+                    Sign In
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Everything for your journey.
+        </h2>
+
+        <p class="section-description">
+            One beautiful place to design your entire trip.
+        </p>
+
+
+        <div class="grid">
+
+
+            <div class="card">
+
+                <div class="icon">
+                    🗺️
+                </div>
+
+                <h3>
+                    Smart Itineraries
+                </h3>
+
+                <p>
+                    Build beautiful day-by-day
+                    travel plans across multiple cities.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icon">
+                    💰
+                </div>
+
+                <h3>
+                    Travel Budget
+                </h3>
+
+                <p>
+                    Understand your transport,
+                    accommodation, food and activity costs.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="icon">
+                    🌎
+                </div>
+
+                <h3>
+                    Discover Places
+                </h3>
+
+                <p>
+                    Explore destinations and activities
+                    that can become part of your journey.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © 2026 GlobeTrotter
+    <br>
+    Plan • Explore • Travel
+
+</footer>
+
+
+</body>
+
+</html>
