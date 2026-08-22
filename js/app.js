@@ -1,21 +1,63 @@
-document.addEventListener("DOMContentLoaded", function () {
+const TRIPS_KEY = "globeTrotterTrips";
+const FAVORITES_KEY = "globeTrotterFavorites";
 
-    console.log("🌍 GlobeTrotter loaded successfully!");
+function getTrips() {
 
-    const buttons = document.querySelectorAll(".btn");
+    try {
 
-    buttons.forEach(function (button) {
+        const data = localStorage.getItem(TRIPS_KEY);
 
-        button.addEventListener("click", function () {
+        if (!data) {
+            return [];
+        }
 
-            button.style.transform = "scale(0.97)";
+        const trips = JSON.parse(data);
 
-            setTimeout(function () {
-                button.style.transform = "";
-            }, 120);
+        return Array.isArray(trips) ? trips : [];
 
-        });
+    } catch (error) {
 
-    });
+        console.error("Trip loading error:", error);
 
-});
+        return [];
+    }
+}
+
+
+function saveTrips(trips) {
+
+    localStorage.setItem(
+        TRIPS_KEY,
+        JSON.stringify(trips)
+    );
+}
+
+
+function getFavorites() {
+
+    try {
+
+        const data = localStorage.getItem(FAVORITES_KEY);
+
+        if (!data) {
+            return [];
+        }
+
+        const favorites = JSON.parse(data);
+
+        return Array.isArray(favorites) ? favorites : [];
+
+    } catch (error) {
+
+        return [];
+    }
+}
+
+
+function saveFavorites(favorites) {
+
+    localStorage.setItem(
+        FAVORITES_KEY,
+        JSON.stringify(favorites)
+    );
+}
