@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Create Trip — GlobeTrotter</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+</head>
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a
+        class="logo"
+        href="../index.html"
+    >
+        🌍 Globe<span>Trotter</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="my-trips.html">
+            My Trips
+        </a>
+
+        <a href="city-search.html">
+            Explore
+        </a>
+
+        <a href="profile.html">
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= CREATE TRIP ================= -->
+
+<main class="page">
+
+    <div class="container">
+
+        <div
+            style="
+                text-align:center;
+                margin-bottom:45px;
+            "
+        >
+
+            <div class="badge">
+                ✦ CREATE YOUR JOURNEY
+            </div>
+
+            <h1 class="page-title">
+                Plan a New Trip ✈️
+            </h1>
+
+            <p class="page-description">
+                Tell us about your journey and we'll
+                help you build the perfect itinerary.
+            </p>
+
+        </div>
+
+
+        <!-- ================= FORM ================= -->
+
+        <div class="glass-card form-card">
+
+            <form
+                onsubmit="createTrip(event)"
+            >
+
+
+                <!-- TRIP NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Trip Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="tripName"
+                        placeholder="Example: Europe Adventure"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- STARTING CITY -->
+
+                <div class="form-group">
+
+                    <label>
+                        Starting City
+                    </label>
+
+                    <input
+                        type="text"
+                        id="startCity"
+                        placeholder="Example: Mumbai"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DESTINATION -->
+
+                <div class="form-group">
+
+                    <label>
+                        Main Destination
+                    </label>
+
+                    <input
+                        type="text"
+                        id="destination"
+                        placeholder="Example: Paris"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ADDITIONAL DESTINATIONS -->
+
+                <div class="form-group">
+
+                    <label>
+                        Additional Destinations
+                    </label>
+
+                    <input
+                        type="text"
+                        id="additionalCities"
+                        placeholder="Example: Rome, Venice, Florence"
+                    >
+
+                    <small
+                        style="
+                            display:block;
+                            margin-top:8px;
+                            color:#9aa7c4;
+                        "
+                    >
+                        Separate multiple cities with commas.
+                    </small>
+
+                </div>
+
+
+                <!-- DATES -->
+
+                <div
+                    style="
+                        display:grid;
+                        grid-template-columns:1fr 1fr;
+                        gap:15px;
+                    "
+                >
+
+                    <div class="form-group">
+
+                        <label>
+                            Start Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="startDate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            End Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="endDate"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- TRAVELERS -->
+
+                <div class="form-group">
+
+                    <label>
+                        Number of Travelers
+                    </label>
+
+                    <input
+                        type="number"
+                        id="travelers"
+                        min="1"
+                        max="50"
+                        value="1"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- BUDGET -->
+
+                <div class="form-group">
+
+                    <label>
+                        Estimated Budget (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="budget"
+                        min="0"
+                        placeholder="Example: 100000"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- TRAVEL STYLE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Travel Style
+                    </label>
+
+                    <select id="travelStyle">
+
+                        <option value="balanced">
+                            ⚖️ Balanced
+                        </option>
+
+                        <option value="budget">
+                            💰 Budget Friendly
+                        </option>
+
+                        <option value="luxury">
+                            💎 Luxury
+                        </option>
+
+                        <option value="adventure">
+                            🏔️ Adventure
+                        </option>
+
+                        <option value="culture">
+                            🏛️ Culture & History
+                        </option>
+
+                        <option value="relaxation">
+                            🌴 Relaxation
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- NOTES -->
+
+                <div class="form-group">
+
+                    <label>
+                        Trip Notes
+                    </label>
+
+                    <textarea
+                        id="notes"
+                        placeholder="Tell us anything important about your trip..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    style="width:100%;"
+                >
+                    Continue to Itinerary Builder →
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- ================= TIPS ================= -->
+
+        <div
+            class="glass-card"
+            style="
+                max-width:650px;
+                margin:30px auto 0;
+                padding:25px;
+            "
+        >
+
+            <h3 style="margin-bottom:15px;">
+                💡 Planning Tip
+            </h3>
+
+            <p
+                style="
+                    color:#9aa7c4;
+                    line-height:1.7;
+                "
+            >
+                Add all the cities you want to visit.
+                You can organize activities, transportation,
+                accommodation and your daily schedule
+                in the next step.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 GlobeTrotter
+
+    <br><br>
+
+    Plan • Explore • Travel
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function createTrip(event) {
+
+    event.preventDefault();
+
+
+    const tripName =
+        document.getElementById("tripName").value;
+
+    const startCity =
+        document.getElementById("startCity").value;
+
+    const destination =
+        document.getElementById("destination").value;
+
+
+    /*
+        Save basic trip information
+        in the browser.
+    */
+
+    localStorage.setItem(
+        "tripName",
+        tripName
+    );
+
+    localStorage.setItem(
+        "startCity",
+        startCity
+    );
+
+    localStorage.setItem(
+        "destination",
+        destination
+    );
+
+
+    alert(
+        "Trip created successfully! 🌍"
+    );
+
+
+    /*
+        Move to itinerary builder.
+    */
+
+    window.location.href =
+        "itinerary-builder.html";
+
+}
+
+</script>
+
+
+</body>
+
+</html>
