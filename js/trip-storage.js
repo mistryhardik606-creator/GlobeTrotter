@@ -14,9 +14,7 @@ function getTrips() {
         return Array.isArray(trips) ? trips : [];
 
     } catch (error) {
-
         console.error("Unable to load trips:", error);
-
         return [];
     }
 }
@@ -24,12 +22,10 @@ function getTrips() {
 
 /* Save all trips */
 function saveTrips(trips) {
-
     localStorage.setItem(
         TRIPS_KEY,
         JSON.stringify(trips)
     );
-
 }
 
 
