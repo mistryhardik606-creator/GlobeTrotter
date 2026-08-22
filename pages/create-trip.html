@@ -1,70 +1,93 @@
-/* =========================================
-   GlobeTrotter Trip Storage
-   ========================================= */
+<!DOCTYPE html>
+<html lang="en">
 
-const TRIPS_KEY = "globeTrotterTrips";
+<head>
 
-/* Get all trips */
-function getTrips() {
-    try {
-        const trips = JSON.parse(
-            localStorage.getItem(TRIPS_KEY)
-        );
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        return Array.isArray(trips) ? trips : [];
+<title>Create Trip - GlobeTrotter</title>
 
-    } catch (error) {
+<link rel="stylesheet" href="css/style.css">
 
-        console.error("Unable to load trips:", error);
+</head>
 
-        return [];
-    }
-}
+<body>
 
+<header class="navbar">
 
-/* Save all trips */
-function saveTrips(trips) {
+<div class="logo">
+🌍 GlobeTrotter
+</div>
 
-    localStorage.setItem(
-        TRIPS_KEY,
-        JSON.stringify(trips)
-    );
+<nav>
 
-}
+<a href="index.html">Home</a>
+<a href="explore.html">Explore</a>
+<a href="create-trip.html">Create Trip</a>
+<a href="trips.html">My Trips</a>
+<a href="favorites.html">Favorites</a>
 
+</nav>
 
-/* Add a new trip */
-function addTrip(trip) {
-
-    const trips = getTrips();
-
-    trips.push(trip);
-
-    saveTrips(trips);
-
-    return trip;
-}
+</header>
 
 
-/* Delete a trip */
-function deleteTrip(tripId) {
+<main class="page">
 
-    const trips = getTrips();
+<h1>Create Your Trip ✈️</h1>
 
-    const updatedTrips = trips.filter(
-        trip => trip.id !== tripId
-    );
+<form id="tripForm">
 
-    saveTrips(updatedTrips);
-}
+<input
+type="text"
+id="tripTitle"
+placeholder="Trip name"
+required
+>
+
+<input
+type="text"
+id="destination"
+placeholder="Destination"
+required
+>
+
+<label>Start Date</label>
+
+<input
+type="date"
+id="startDate"
+required
+>
+
+<label>End Date</label>
+
+<input
+type="date"
+id="endDate"
+required
+>
+
+<textarea
+id="description"
+placeholder="Trip description"
+></textarea>
+
+<button
+type="submit"
+class="btn primary"
+>
+Create Trip
+</button>
+
+</form>
+
+</main>
 
 
-/* Find one trip */
-function getTripById(tripId) {
+<script src="js/app.js"></script>
+<script src="js/create-trip.js"></script>
 
-    const trips = getTrips();
-
-    return trips.find(
-        trip => trip.id === tripId
-    );
-}
+</body>
+</html>
