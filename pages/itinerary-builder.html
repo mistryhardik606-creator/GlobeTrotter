@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Itinerary Builder — GlobeTrotter</title>
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a class="logo" href="../index.html">
+        🌍 Globe<span>Trotter</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="my-trips.html">
+            My Trips
+        </a>
+
+        <a href="create-trip.html">
+            Create Trip
+        </a>
+
+        <a href="profile.html">
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= PAGE ================= -->
+
+<main class="page">
+
+<div class="container">
+
+    <div class="badge">
+        ✦ ITINERARY BUILDER
+    </div>
+
+    <h1 class="page-title">
+        Build Your Journey
+    </h1>
+
+    <p class="page-description">
+        Organize cities, activities and experiences
+        into your perfect day-by-day itinerary.
+    </p>
+
+
+    <!-- ================= TRIP HEADER ================= -->
+
+    <div class="glass-card"
+         style="padding:30px; margin-bottom:30px;">
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:20px;
+            flex-wrap:wrap;
+        ">
+
+            <div>
+
+                <p style="
+                    color:#55e6ff;
+                    font-size:12px;
+                    letter-spacing:2px;
+                ">
+                    CURRENT TRIP
+                </p>
+
+                <h2 style="
+                    font-size:32px;
+                    margin-top:10px;
+                ">
+                    Europe Adventure
+                </h2>
+
+                <p style="
+                    color:#9aa7c4;
+                    margin-top:8px;
+                ">
+                    Paris → Rome → Venice
+                </p>
+
+            </div>
+
+
+            <a href="budget.html"
+               class="btn btn-outline">
+
+                💰 View Budget
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= DAY 1 ================= -->
+
+    <div class="glass-card"
+         style="padding:30px; margin-bottom:25px;">
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:25px;
+        ">
+
+            <div>
+
+                <p style="
+                    color:#55e6ff;
+                    font-size:12px;
+                    letter-spacing:2px;
+                ">
+                    DAY 01
+                </p>
+
+                <h2 style="margin-top:8px;">
+                    Paris
+                </h2>
+
+            </div>
+
+            <span style="
+                color:#9aa7c4;
+                font-size:14px;
+            ">
+                12 August
+            </span>
+
+        </div>
+
+
+        <!-- Activity -->
+
+        <div style="
+            padding:20px;
+            border:1px solid var(--border);
+            border-radius:16px;
+            margin-bottom:15px;
+            background:rgba(255,255,255,0.025);
+        ">
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                gap:15px;
+            ">
+
+                <div>
+
+                    <span style="
+                        color:#55e6ff;
+                        font-size:12px;
+                    ">
+                        09:00 AM
+                    </span>
+
+                    <h3 style="margin-top:7px;">
+                        🗼 Eiffel Tower
+                    </h3>
+
+                    <p style="
+                        color:#9aa7c4;
+                        margin-top:6px;
+                    ">
+                        Explore one of Paris's
+                        most iconic landmarks.
+                    </p>
+
+                </div>
+
+                <strong>
+                    ₹2,500
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- Activity -->
+
+        <div style="
+            padding:20px;
+            border:1px solid var(--border);
+            border-radius:16px;
+            margin-bottom:20px;
+            background:rgba(255,255,255,0.025);
+        ">
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                gap:15px;
+            ">
+
+                <div>
+
+                    <span style="
+                        color:#55e6ff;
+                        font-size:12px;
+                    ">
+                        02:00 PM
+                    </span>
+
+                    <h3 style="margin-top:7px;">
+                        🎨 Louvre Museum
+                    </h3>
+
+                    <p style="
+                        color:#9aa7c4;
+                        margin-top:6px;
+                    ">
+                        Discover world-famous
+                        art and history.
+                    </p>
+
+                </div>
+
+                <strong>
+                    ₹1,800
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="btn btn-primary"
+            onclick="addActivity('Paris')">
+
+            + Add Activity
+
+        </button>
+
+    </div>
+
+
+    <!-- ================= DAY 2 ================= -->
+
+    <div class="glass-card"
+         style="padding:30px; margin-bottom:25px;">
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:25px;
+        ">
+
+            <div>
+
+                <p style="
+                    color:#9b5cff;
+                    font-size:12px;
+                    letter-spacing:2px;
+                ">
+                    DAY 02
+                </p>
+
+                <h2 style="margin-top:8px;">
+                    Rome
+                </h2>
+
+            </div>
+
+            <span style="
+                color:#9aa7c4;
+                font-size:14px;
+            ">
+                15 August
+            </span>
+
+        </div>
+
+
+        <div style="
+            padding:20px;
+            border:1px solid var(--border);
+            border-radius:16px;
+            margin-bottom:20px;
+            background:rgba(255,255,255,0.025);
+        ">
+
+            <span style="
+                color:#55e6ff;
+                font-size:12px;
+            ">
+                10:00 AM
+            </span>
+
+            <h3 style="margin-top:7px;">
+                🏛️ Colosseum
+            </h3>
+
+            <p style="
+                color:#9aa7c4;
+                margin-top:6px;
+            ">
+                Visit the ancient Roman
+                amphitheatre.
+            </p>
+
+        </div>
+
+
+        <button
+            class="btn btn-primary"
+            onclick="addActivity('Rome')">
+
+            + Add Activity
+
+        </button>
+
+    </div>
+
+
+    <!-- ================= ADD DAY ================= -->
+
+    <div style="text-align:center;">
+
+        <button
+            class="btn btn-outline"
+            onclick="addDay()">
+
+            + Add Another Day
+
+        </button>
+
+    </div>
+
+
+    <!-- ================= ACTIONS ================= -->
+
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        gap:15px;
+        margin-top:40px;
+        flex-wrap:wrap;
+    ">
+
+        <a
+            href="my-trips.html"
+            class="btn btn-outline">
+
+            ← Back to My Trips
+
+        </a>
+
+
+        <a
+            href="itinerary-view.html"
+            class="btn btn-primary">
+
+            Save & View Itinerary →
+
+        </a>
+
+    </div>
+
+</div>
+
+</main>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function addActivity(city) {
+
+    alert(
+        "Activity added to " +
+        city +
+        " itinerary!"
+    );
+
+}
+
+
+function addDay() {
+
+    alert(
+        "New day added to your itinerary!"
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>
