@@ -1,39 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
+    <title>Calendar — GlobeTrotter</title>
 
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1.0"
->
+    <link rel="stylesheet" href="../css/style.css">
 
-<title>Calendar - GlobeTrotter</title>
+    <style>
+        .calendar-card {
+            padding: 30px;
+            margin-bottom: 30px;
+        }
 
-<link
-rel="stylesheet"
-href="../css/style.css"
->
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
 
+        .calendar-header h2 {
+            font-size: 28px;
+        }
+
+        .month-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .month-controls button {
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.04);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .month-controls button:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .day-name {
+            text-align: center;
+            color: var(--cyan);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px;
+        }
+
+        .day {
+            min-height: 90px;
+            padding: 12px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.025);
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .day:hover {
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .day-number {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .event {
+            font-size: 11px;
+            padding: 5px 7px;
+            border-radius: 7px;
+            background: rgba(85,230,255,0.12);
+            color: var(--cyan);
+            margin-top: 5px;
+        }
+
+        .today {
+            border-color: var(--cyan);
+            box-shadow: 0 0 20px rgba(85,230,255,0.08);
+        }
+
+        .timeline-card {
+            padding: 30px;
+        }
+
+        .timeline-entry {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .timeline-entry:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-time {
+            width: 90px;
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .timeline-info h3 {
+            margin-bottom: 6px;
+        }
+
+        .timeline-info p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media(max-width: 700px) {
+            .calendar-grid {
+                gap: 5px;
+            }
+
+            .day {
+                min-height: 70px;
+                padding: 7px;
+            }
+
+            .event {
+                display: none;
+            }
+
+            .timeline-entry {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <nav class="navbar">
 
-<a class="logo" href="../index.html">
-🌍 Globe<span>Trotter</span>
-</a>
+    <a class="logo" href="../index.html">
+        🌍 Globe<span>Trotter</span>
+    </a>
 
-<div class="nav-links">
-
-<a href="dashboard.html">Dashboard</a>
-<a href="itinerary-view.html">Itinerary</a>
-<a href="budget.html">Budget</a>
-<a href="profile.html">Profile</a>
-
-</div>
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="my-trips.html">My Trips</a>
+        <a href="itinerary-builder.html">Itinerary</a>
+        <a href="budget.html">Budget</a>
+        <a href="profile.html">Profile</a>
+    </div>
 
 </nav>
 
@@ -42,157 +167,530 @@ href="../css/style.css"
 
 <div class="container">
 
-<div class="badge">
-YOUR TRAVEL TIMELINE
-</div>
+    <div class="badge">
+        TRAVEL TIMELINE
+    </div>
 
-<h1 class="page-title">
-Trip Calendar
-</h1>
+    <h1 class="page-title">
+        Trip Calendar
+    </h1>
 
-<p class="page-description">
-Your complete journey at a glance.
-</p>
-
-
-<div class="timeline">
+    <p class="page-description">
+        See your journey day by day and keep every activity organized.
+    </p>
 
 
-<div class="timeline-item">
+    <!-- CALENDAR -->
 
-<div class="timeline-dot"></div>
+    <div class="glass-card calendar-card">
 
-<div
-class="glass-card"
-style="padding:25px;"
->
+        <div class="calendar-header">
 
-<p style="color:#55e6ff;">
-12 AUGUST
-</p>
+            <h2 id="monthTitle">
+                August 2026
+            </h2>
 
-<h2>
-Paris
-</h2>
+            <div class="month-controls">
 
-<p style="color:#9aa7c4;">
-Arrival · Hotel check-in
-</p>
+                <button onclick="previousMonth()">
+                    ←
+                </button>
 
-</div>
+                <button onclick="goToday()">
+                    Today
+                </button>
 
-</div>
+                <button onclick="nextMonth()">
+                    →
+                </button>
 
+            </div>
 
-<div class="timeline-item">
-
-<div class="timeline-dot"></div>
-
-<div
-class="glass-card"
-style="padding:25px;"
->
-
-<p style="color:#55e6ff;">
-13 AUGUST
-</p>
-
-<h2>
-Paris
-</h2>
-
-<p style="color:#9aa7c4;">
-Eiffel Tower · Louvre Museum
-</p>
-
-</div>
-
-</div>
+        </div>
 
 
-<div class="timeline-item">
+        <div class="calendar-grid">
 
-<div class="timeline-dot"></div>
+            <div class="day-name">SUN</div>
+            <div class="day-name">MON</div>
+            <div class="day-name">TUE</div>
+            <div class="day-name">WED</div>
+            <div class="day-name">THU</div>
+            <div class="day-name">FRI</div>
+            <div class="day-name">SAT</div>
 
-<div
-class="glass-card"
-style="padding:25px;"
->
+            <div class="day"></div>
+            <div class="day"></div>
+            <div class="day"></div>
+            <div class="day"></div>
 
-<p style="color:#55e6ff;">
-15 AUGUST
-</p>
+            <div class="day">
 
-<h2>
-Rome
-</h2>
+                <div class="day-number">
+                    1
+                </div>
 
-<p style="color:#9aa7c4;">
-Colosseum · Roman Forum
-</p>
+            </div>
 
-</div>
+            <div class="day">
 
-</div>
+                <div class="day-number">
+                    2
+                </div>
 
+            </div>
 
-<div class="timeline-item">
+            <div class="day">
 
-<div class="timeline-dot"></div>
+                <div class="day-number">
+                    3
+                </div>
 
-<div
-class="glass-card"
-style="padding:25px;"
->
-
-<p style="color:#55e6ff;">
-18 AUGUST
-</p>
-
-<h2>
-Venice
-</h2>
-
-<p style="color:#9aa7c4;">
-Grand Canal · Gondola Ride
-</p>
-
-</div>
-
-</div>
+            </div>
 
 
-<div class="timeline-item">
+            <div class="day">
 
-<div class="timeline-dot"></div>
+                <div class="day-number">
+                    4
+                </div>
 
-<div
-class="glass-card"
-style="padding:25px;"
->
+            </div>
 
-<p style="color:#55e6ff;">
-20 AUGUST
-</p>
+            <div class="day">
 
-<h2>
-Journey Complete
-</h2>
+                <div class="day-number">
+                    5
+                </div>
 
-<p style="color:#9aa7c4;">
-Return flight home
-</p>
+            </div>
 
-</div>
+            <div class="day">
 
-</div>
+                <div class="day-number">
+                    6
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    7
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    8
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    9
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    10
+                </div>
+
+            </div>
 
 
-</div>
+            <div class="day">
+
+                <div class="day-number">
+                    11
+                </div>
+
+            </div>
+
+            <div class="day today">
+
+                <div class="day-number">
+                    12
+                </div>
+
+                <div class="event">
+                    Paris
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    13
+                </div>
+
+                <div class="event">
+                    Louvre
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    14
+                </div>
+
+                <div class="event">
+                    Eiffel Tower
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    15
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    16
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    17
+                </div>
+
+            </div>
+
+
+            <div class="day">
+
+                <div class="day-number">
+                    18
+                </div>
+
+                <div class="event">
+                    Rome
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    19
+                </div>
+
+                <div class="event">
+                    Colosseum
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    20
+                </div>
+
+                <div class="event">
+                    Venice
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    21
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    22
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    23
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    24
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    25
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    26
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    27
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    28
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    29
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    30
+                </div>
+
+            </div>
+
+            <div class="day">
+
+                <div class="day-number">
+                    31
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DAY TIMELINE -->
+
+    <div class="glass-card timeline-card">
+
+        <h2 style="margin-bottom:20px;">
+            📍 August 12 — Paris
+        </h2>
+
+        <div class="timeline-entry">
+
+            <div class="timeline-time">
+                09:00
+            </div>
+
+            <div class="timeline-info">
+
+                <h3>
+                    ✈️ Arrive in Paris
+                </h3>
+
+                <p>
+                    Check-in and settle into your accommodation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-entry">
+
+            <div class="timeline-time">
+                12:30
+            </div>
+
+            <div class="timeline-info">
+
+                <h3>
+                    🥐 Lunch
+                </h3>
+
+                <p>
+                    Explore a local French café.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-entry">
+
+            <div class="timeline-time">
+                15:00
+            </div>
+
+            <div class="timeline-info">
+
+                <h3>
+                    🖼️ Louvre Museum
+                </h3>
+
+                <p>
+                    Discover one of the world's most famous museums.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-entry">
+
+            <div class="timeline-time">
+                19:30
+            </div>
+
+            <div class="timeline-info">
+
+                <h3>
+                    🌆 Seine Evening Walk
+                </h3>
+
+                <p>
+                    Enjoy an evening walk along the Seine.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div style="margin-top:30px;">
+
+        <a
+            href="itinerary-builder.html"
+            class="btn btn-primary"
+        >
+            ← Edit Itinerary
+        </a>
+
+        <a
+            href="dashboard.html"
+            class="btn btn-outline"
+            style="margin-left:10px;"
+        >
+            Dashboard
+        </a>
+
+    </div>
 
 </div>
 
 </main>
+
+
+<script>
+
+let currentMonth = 7;
+let currentYear = 2026;
+
+const monthNames = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+];
+
+function updateTitle() {
+
+    document.getElementById("monthTitle").textContent =
+        monthNames[currentMonth] +
+        " " +
+        currentYear;
+
+}
+
+function previousMonth() {
+
+    currentMonth--;
+
+    if (currentMonth < 0) {
+
+        currentMonth = 11;
+        currentYear--;
+
+    }
+
+    updateTitle();
+
+}
+
+function nextMonth() {
+
+    currentMonth++;
+
+    if (currentMonth > 11) {
+
+        currentMonth = 0;
+        currentYear++;
+
+    }
+
+    updateTitle();
+
+}
+
+function goToday() {
+
+    currentMonth = 7;
+    currentYear = 2026;
+
+    updateTitle();
+
+}
+
+</script>
 
 </body>
 </html>
