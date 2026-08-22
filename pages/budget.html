@@ -1,39 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <meta charset="UTF-8">
 
-<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1.0"
->
+    <title>Budget — GlobeTrotter</title>
 
-<title>Budget - GlobeTrotter</title>
-
-<link
-rel="stylesheet"
-href="../css/style.css"
->
-
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body>
 
 <nav class="navbar">
 
-<a class="logo" href="../index.html">
-🌍 Globe<span>Trotter</span>
-</a>
+    <a class="logo" href="../index.html">
+        🌍 Globe<span>Trotter</span>
+    </a>
 
-<div class="nav-links">
+    <div class="nav-links">
 
-<a href="dashboard.html">Dashboard</a>
-<a href="my-trips.html">My Trips</a>
-<a href="calendar.html">Calendar</a>
-<a href="profile.html">Profile</a>
+        <a href="dashboard.html">Dashboard</a>
 
-</div>
+        <a href="my-trips.html">My Trips</a>
+
+        <a href="itinerary-view.html">Itinerary</a>
+
+        <a href="budget.html">Budget</a>
+
+        <a href="profile.html">Profile</a>
+
+    </div>
 
 </nav>
 
@@ -42,163 +40,308 @@ href="../css/style.css"
 
 <div class="container">
 
-<div class="badge">
-TRAVEL FINANCES
-</div>
+    <div class="badge">
+        TRAVEL FINANCE
+    </div>
 
-<h1 class="page-title">
-Trip Budget
-</h1>
+    <h1 class="page-title">
+        Trip Budget 💰
+    </h1>
 
-<p class="page-description">
-Keep your adventure within budget.
-</p>
-
-
-<div class="stats-grid">
-
-<div class="glass-card stat-card">
-
-<div class="stat-label">
-TOTAL BUDGET
-</div>
-
-<div class="stat-value">
-€2,500
-</div>
-
-</div>
+    <p class="page-description">
+        Keep your journey affordable and under control.
+    </p>
 
 
-<div class="glass-card stat-card">
+    <!-- TOTAL BUDGET -->
 
-<div class="stat-label">
-SPENT
-</div>
+    <div
+        class="glass-card"
+        style="
+            padding:35px;
+            margin-bottom:30px;
+            text-align:center;
+        "
+    >
 
-<div class="stat-value">
-€1,420
-</div>
+        <p style="color:#9aa7c4;">
+            TOTAL TRIP BUDGET
+        </p>
 
-</div>
+        <div
+            id="totalBudget"
+            style="
+                font-size:52px;
+                font-weight:800;
+                margin:15px 0;
+            "
+        >
+            ₹1,50,000
+        </div>
 
+        <p style="color:#55e6ff;">
+            Estimated spending: ₹1,18,500
+        </p>
 
-<div class="glass-card stat-card">
-
-<div class="stat-label">
-REMAINING
-</div>
-
-<div
-class="stat-value"
-style="color:#55e6ff;"
->
-€1,080
-</div>
-
-</div>
-
-
-<div class="glass-card stat-card">
-
-<div class="stat-label">
-PER DAY
-</div>
-
-<div class="stat-value">
-€180
-</div>
-
-</div>
-
-</div>
+    </div>
 
 
-<br><br>
+    <!-- BUDGET CATEGORIES -->
+
+    <h2 class="section-title">
+        Spending Breakdown
+    </h2>
+
+    <div class="grid">
 
 
-<div class="glass-card"
-style="padding:35px;">
+        <div class="glass-card feature-card">
 
-<h2>
-Budget Breakdown
-</h2>
+            <div class="feature-icon">
+                ✈️
+            </div>
 
-<br>
+            <h3>
+                Transport
+            </h3>
 
+            <p>
+                Flights, trains and local transport
+            </p>
 
-<div class="form-group">
+            <h2 style="margin-top:15px;">
+                ₹42,000
+            </h2>
 
-<label>
-Accommodation
-</label>
-
-<input
-type="number"
-value="650"
-id="accommodation"
-oninput="calculateBudget()"
->
-
-</div>
+        </div>
 
 
-<div class="form-group">
+        <div class="glass-card feature-card">
 
-<label>
-Transport
-</label>
+            <div class="feature-icon">
+                🏨
+            </div>
 
-<input
-type="number"
-value="400"
-id="transport"
-oninput="calculateBudget()"
->
+            <h3>
+                Accommodation
+            </h3>
 
-</div>
+            <p>
+                Hotels and stays
+            </p>
 
+            <h2 style="margin-top:15px;">
+                ₹48,000
+            </h2>
 
-<div class="form-group">
-
-<label>
-Food
-</label>
-
-<input
-type="number"
-value="250"
-id="food"
-oninput="calculateBudget()"
->
-
-</div>
+        </div>
 
 
-<div class="form-group">
+        <div class="glass-card feature-card">
 
-<label>
-Activities
-</label>
+            <div class="feature-icon">
+                🍜
+            </div>
 
-<input
-type="number"
-value="120"
-id="activities"
-oninput="calculateBudget()"
->
+            <h3>
+                Food
+            </h3>
 
-</div>
+            <p>
+                Restaurants and meals
+            </p>
+
+            <h2 style="margin-top:15px;">
+                ₹15,000
+            </h2>
+
+        </div>
 
 
-<h3>
-Estimated Total:
-<span id="total">
-€1,420
-</span>
-</h3>
+        <div class="glass-card feature-card">
 
-</div>
+            <div class="feature-icon">
+                🎟️
+            </div>
+
+            <h3>
+                Activities
+            </h3>
+
+            <p>
+                Attractions and experiences
+            </p>
+
+            <h2 style="margin-top:15px;">
+                ₹13,500
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <br><br>
+
+
+    <!-- ADD EXPENSE -->
+
+    <div class="glass-card form-card">
+
+        <h2 style="margin-bottom:25px;">
+            Add Expense
+        </h2>
+
+
+        <div class="form-group">
+
+            <label>
+                Expense Name
+            </label>
+
+            <input
+                id="expenseName"
+                type="text"
+                placeholder="Example: Eiffel Tower ticket"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Amount (₹)
+            </label>
+
+            <input
+                id="expenseAmount"
+                type="number"
+                placeholder="2500"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Category
+            </label>
+
+            <select id="expenseCategory">
+
+                <option>
+                    Transport
+                </option>
+
+                <option>
+                    Accommodation
+                </option>
+
+                <option>
+                    Food
+                </option>
+
+                <option>
+                    Activities
+                </option>
+
+                <option>
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            class="btn btn-primary"
+            onclick="addExpense()"
+        >
+            + Add Expense
+        </button>
+
+    </div>
+
+
+    <br><br>
+
+
+    <!-- EXPENSE LIST -->
+
+    <div class="glass-card" style="padding:30px;">
+
+        <h2 style="margin-bottom:25px;">
+            Recent Expenses
+        </h2>
+
+
+        <div id="expenseList">
+
+            <div
+                style="
+                    padding:18px 0;
+                    border-bottom:1px solid rgba(120,150,255,.15);
+                    display:flex;
+                    justify-content:space-between;
+                "
+            >
+
+                <span>
+                    🗼 Eiffel Tower
+                </span>
+
+                <strong>
+                    ₹3,200
+                </strong>
+
+            </div>
+
+
+            <div
+                style="
+                    padding:18px 0;
+                    border-bottom:1px solid rgba(120,150,255,.15);
+                    display:flex;
+                    justify-content:space-between;
+                "
+            >
+
+                <span>
+                    🍝 Dinner in Rome
+                </span>
+
+                <strong>
+                    ₹4,500
+                </strong>
+
+            </div>
+
+
+            <div
+                style="
+                    padding:18px 0;
+                    display:flex;
+                    justify-content:space-between;
+                "
+            >
+
+                <span>
+                    🚆 Paris → Rome
+                </span>
+
+                <strong>
+                    ₹8,500
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
 </div>
 
@@ -207,50 +350,71 @@ Estimated Total:
 
 <script>
 
-function calculateBudget() {
+function addExpense() {
 
-const accommodation =
-Number(
-document.getElementById(
-"accommodation"
-).value
-) || 0;
+    const name =
+        document.getElementById("expenseName").value;
 
-const transport =
-Number(
-document.getElementById(
-"transport"
-).value
-) || 0;
+    const amount =
+        document.getElementById("expenseAmount").value;
 
-const food =
-Number(
-document.getElementById(
-"food"
-).value
-) || 0;
+    const category =
+        document.getElementById("expenseCategory").value;
 
-const activities =
-Number(
-document.getElementById(
-"activities"
-).value
-) || 0;
+    if (!name || !amount) {
 
-const total =
-accommodation +
-transport +
-food +
-activities;
+        alert("Please enter expense name and amount.");
 
-document.getElementById(
-"total"
-).textContent =
-"€" + total.toLocaleString();
+        return;
+
+    }
+
+
+    const list =
+        document.getElementById("expenseList");
+
+
+    const item =
+        document.createElement("div");
+
+
+    item.style.cssText = `
+        padding:18px 0;
+        border-bottom:1px solid rgba(120,150,255,.15);
+        display:flex;
+        justify-content:space-between;
+    `;
+
+
+    item.innerHTML = `
+        <span>
+            💳 ${name}
+            <small style="color:#9aa7c4;">
+                (${category})
+            </small>
+        </span>
+
+        <strong>
+            ₹${Number(amount).toLocaleString("en-IN")}
+        </strong>
+    `;
+
+
+    list.prepend(item);
+
+
+    document.getElementById("expenseName").value = "";
+
+    document.getElementById("expenseAmount").value = "";
+
+
+    alert("Expense added successfully!");
 
 }
 
 </script>
 
+
 </body>
+
 </html>
