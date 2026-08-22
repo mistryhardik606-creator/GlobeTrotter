@@ -1,15 +1,14 @@
-/* =========================================
-   GlobeTrotter Trip Storage
-   ========================================= */
-
 const TRIPS_KEY = "globeTrotterTrips";
 
-/* Get all trips */
 function getTrips() {
     try {
-        const trips = JSON.parse(
-            localStorage.getItem(TRIPS_KEY)
-        );
+        const storedTrips = localStorage.getItem(TRIPS_KEY);
+
+        if (!storedTrips) {
+            return [];
+        }
+
+        const trips = JSON.parse(storedTrips);
 
         return Array.isArray(trips) ? trips : [];
 
@@ -19,8 +18,6 @@ function getTrips() {
     }
 }
 
-
-/* Save all trips */
 function saveTrips(trips) {
     localStorage.setItem(
         TRIPS_KEY,
@@ -28,10 +25,7 @@ function saveTrips(trips) {
     );
 }
 
-
-/* Add a new trip */
 function addTrip(trip) {
-
     const trips = getTrips();
 
     trips.push(trip);
@@ -41,26 +35,20 @@ function addTrip(trip) {
     return trip;
 }
 
-
-/* Delete a trip */
 function deleteTrip(tripId) {
-
     const trips = getTrips();
 
-    const updatedTrips = trips.filter(
-        trip => trip.id !== tripId
-    );
+    const updatedTrips = trips.filter(function(trip) {
+        return trip.id !== tripId;
+    });
 
     saveTrips(updatedTrips);
 }
 
-
-/* Find one trip */
 function getTripById(tripId) {
-
     const trips = getTrips();
 
-    return trips.find(
-        trip => trip.id === tripId
-    );
+    return trips.find(function(trip) {
+        return trip.id === tripId;
+    });
 }
